@@ -1,0 +1,47 @@
+{
+  "ntfy_server": "https://ntfy.sh",
+  "ntfy_topic": "",
+  "max_data_age_minutes": 30,
+  "watchlist": [
+    {
+      "group": "Indizes",
+      "threshold_pct": 1.5,
+      "assets": [
+        {"symbol": "^GSPC",  "name": "S&P 500",     "news_query": "S&P 500"},
+        {"symbol": "^IXIC",  "name": "Nasdaq",      "news_query": "Nasdaq Börse"},
+        {"symbol": "^DJI",   "name": "Dow Jones",   "news_query": "Dow Jones"},
+        {"symbol": "^GDAXI", "name": "DAX",         "news_query": "DAX Börse"},
+        {"symbol": "^STOXX50E", "name": "Euro Stoxx 50", "news_query": "Euro Stoxx 50"}
+      ]
+    },
+    {
+      "group": "Aktien",
+      "threshold_pct": 5,
+      "assets": [
+        {"symbol": "AAPL",  "name": "Apple",     "news_query": "Apple Aktie"},
+        {"symbol": "MSFT",  "name": "Microsoft", "news_query": "Microsoft Aktie"},
+        {"symbol": "NVDA",  "name": "Nvidia",    "news_query": "Nvidia Aktie"},
+        {"symbol": "AMZN",  "name": "Amazon",    "news_query": "Amazon Aktie"},
+        {"symbol": "GOOGL", "name": "Alphabet",  "news_query": "Alphabet Google Aktie"},
+        {"symbol": "META",  "name": "Meta",      "news_query": "Meta Aktie"},
+        {"symbol": "TSLA",  "name": "Tesla",     "news_query": "Tesla Aktie"},
+        {"symbol": "SAP.DE",  "name": "SAP",       "news_query": "SAP Aktie"},
+        {"symbol": "SIE.DE",  "name": "Siemens",   "news_query": "Siemens Aktie"},
+        {"symbol": "ALV.DE",  "name": "Allianz",   "news_query": "Allianz Aktie"},
+        {"symbol": "DTE.DE",  "name": "Telekom",   "news_query": "Deutsche Telekom Aktie"},
+        {"symbol": "RHM.DE",  "name": "Rheinmetall", "news_query": "Rheinmetall Aktie"},
+        {"symbol": "MBG.DE",  "name": "Mercedes-Benz", "news_query": "Mercedes-Benz Aktie"}
+      ]
+    },
+    {
+      "group": "Krypto & Rohstoffe",
+      "threshold_pct": 4,
+      "assets": [
+        {"symbol": "BTC-USD", "name": "Bitcoin",  "news_query": "Bitcoin Kurs"},
+        {"symbol": "ETH-USD", "name": "Ethereum", "news_query": "Ethereum Kurs"},
+        {"symbol": "GC=F",    "name": "Gold",     "news_query": "Goldpreis"},
+        {"symbol": "BZ=F",    "name": "Ölpreis (Brent)", "news_query": "Ölpreis Brent"}
+      ]
+    }
+  ]
+}
