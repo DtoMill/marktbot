@@ -1,0 +1,38 @@
+name: Markt-Bot
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # alle 15 Minuten
+  workflow_dispatch:          # erlaubt "Run workflow" per Hand
+    inputs:
+      ping:
+        description: "Nur Test-Push ans Handy schicken"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write             # damit state.json gespeichert werden kann
+
+concurrency:
+  group: markt-bot
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Märkte prüfen
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TZ: Europe/Berlin
+        run: python3 markt_bot.py ${{ inputs.ping && '--ping' || '' }}
+
+      - name: Status speichern (damit nichts doppelt gemeldet wird)
+        run: |
+          git config user.name "markt-bot"
+          git config user.email "markt-bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "Status aktualisiert" && git push)
